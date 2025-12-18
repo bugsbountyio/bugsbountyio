@@ -1,0 +1,339 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUG BOUNTY ELITE // SYSTEM ACCESS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --neon-green: #39ff14;
+            --bg-dark: #020203;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .cyber-font { font-family: 'Orbitron', sans-serif; text-transform: uppercase; }
+
+        /* Фоновая сетка */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+        }
+
+        /* Кибер-карточка */
+        .cyber-card {
+            background: rgba(10, 10, 15, 0.9);
+            border: 1px solid rgba(0, 242, 255, 0.15);
+            position: relative;
+            clip-path: polygon(0 0, 95% 0, 100% 5%, 100% 100%, 5% 100%, 0 95%);
+            transition: 0.3s;
+        }
+
+        .cyber-card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.15);
+        }
+
+        /* Сертификат */
+        .certificate {
+            background: linear-gradient(135deg, #0a0a0c 0%, #151520 100%);
+            border: 2px solid #222;
+            position: relative;
+            padding: 2rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .certificate::before {
+            content: "CONFIDENTIAL";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 4rem;
+            opacity: 0.03;
+            font-weight: 900;
+            pointer-events: none;
+        }
+
+        .glitch-btn {
+            background: var(--neon-blue);
+            color: black;
+            font-weight: 900;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            transition: 0.3s;
+        }
+
+        .glitch-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .faq-item.active .faq-body { max-height: 500px; padding-top: 1rem; }
+        .faq-body { max-height: 0; overflow: hidden; transition: 0.4s; }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 242, 255, 0.1);
+            position: absolute;
+            animation: scan 4s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            from { top: 0; }
+            to { top: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <!-- Навигация -->
+    <nav class="fixed w-full z-[100] px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center bg-black/60 backdrop-blur-xl border border-white/5 p-3 rounded-2xl">
+            <div class="cyber-font font-black text-xl italic tracking-tighter">
+                <span class="text-cyan-400">HACK</span>.MISSION
+            </div>
+            <div class="hidden lg:flex space-x-8 cyber-font text-[10px] tracking-[3px]">
+                <a href="#about" class="hover:text-cyan-400 transition underline-offset-8 hover:underline">// СЕРВИС</a>
+                <a href="#results" class="hover:text-cyan-400 transition underline-offset-8 hover:underline">// ТРОФЕИ</a>
+                <a href="#cases" class="hover:text-cyan-400 transition underline-offset-8 hover:underline">// КЕЙСЫ</a>
+                <a href="#faq" class="hover:text-cyan-400 transition underline-offset-8 hover:underline">// FAQ</a>
+            </div>
+            <a href="https://t.me/+KAvzXVltO55mM2Qy" class="glitch-btn px-6 py-2 text-xs">
+                НАЧАТЬ ВЗЛОМ
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center justify-center pt-24 px-6 relative overflow-hidden">
+        <div class="scanline"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-20">
+            <div class="cyber-font text-cyan-500 text-[10px] tracking-[8px] mb-6 animate-pulse">
+                [ ESTABLISHING UPLINK TO GLOBAL NETWORKS ]
+            </div>
+            <h1 class="text-6xl md:text-9xl font-black mb-8 cyber-font italic leading-none">
+                <span class="text-white">BUG</span><br>
+                <span class="text-transparent" style="-webkit-text-stroke: 1px var(--neon-blue);">BOUNTY</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-2xl max-w-3xl mx-auto mb-12 font-light tracking-wide">
+                Мы находим уязвимости там, где их не видят другие. 
+                Я даю <span class="text-cyan-400">ЦЕЛИ</span> и <span class="text-cyan-400">ИНСТРУМЕНТЫ</span>. 
+                Ты забираешь <span class="text-white font-bold italic underline">ВЫПЛАТЫ</span>.
+            </p>
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <a href="https://t.me/+KAvzXVltO55mM2Qy" class="glitch-btn px-12 py-5 text-xl uppercase italic">
+                    ПОЛУЧИТЬ ПЕРВУЮ ЦЕЛЬ
+                </a>
+            </div>
+            <div class="mt-16 flex justify-center gap-12 grayscale opacity-30">
+                <span class="cyber-font text-xs tracking-widest">BINANCE</span>
+                <span class="cyber-font text-xs tracking-widest">FARFETCH</span>
+                <span class="cyber-font text-xs tracking-widest">APPLE</span>
+                <span class="cyber-font text-xs tracking-widest">ASOS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Что я предоставляю -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-black mb-16 cyber-font italic border-l-8 border-cyan-500 pl-6">Наш Арсенал</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="cyber-card p-10 group">
+                    <div class="text-cyan-400 text-5xl mb-8 group-hover:scale-110 transition duration-500"><i class="fa-solid fa-satellite-dish"></i></div>
+                    <h3 class="cyber-font text-xl mb-4 text-white">Прямые Офферы</h3>
+                    <p class="text-gray-500 leading-relaxed italic text-sm">
+                        Я фильтрую сотни программ и выдаю тебе только "жирные" цели, где вероятность выплаты 99%. Тебе не нужно искать -- только сканировать.
+                    </p>
+                </div>
+                <div class="cyber-card p-10 group border-purple-500/20">
+                    <div class="text-purple-500 text-5xl mb-8 group-hover:scale-110 transition duration-500"><i class="fa-solid fa-brain"></i></div>
+                    <h3 class="cyber-font text-xl mb-4 text-white">Neural Training</h3>
+                    <p class="text-gray-500 leading-relaxed italic text-sm">
+                        Пошаговые мануалы по логическим багам. Мы не учим писать код, мы учим взламывать логику бизнес-процессов. Это проще и прибыльнее.
+                    </p>
+                </div>
+                <div class="cyber-card p-10 group border-green-500/20">
+                    <div class="text-green-500 text-5xl mb-8 group-hover:scale-110 transition duration-500"><i class="fa-solid fa-file-contract"></i></div>
+                    <h3 class="cyber-font text-xl mb-4 text-white">Report Guard</h3>
+                    <p class="text-gray-500 leading-relaxed italic text-sm">
+                        Личная проверка каждого твоего отчета перед отправкой. Мы сделаем техническое описание идеальным, чтобы баунти подтвердили мгновенно.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Результаты от гигантов (Сертификаты) -->
+    <section id="results" class="py-24 px-6 bg-blue-500/5">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-black mb-16 cyber-font text-right italic border-r-8 border-cyan-500 pr-6">Наши Трофеи</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cert 1 -->
+                <div class="certificate">
+                    <div class="text-yellow-500 text-xs cyber-font mb-4">HALL OF FAME</div>
+                    <div class="text-2xl font-black mb-2 cyber-font">BINANCE</div>
+                    <div class="w-16 h-1 bg-yellow-500 mx-auto mb-6"></div>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-[2px]">Critical Auth Bypass<br>Verified 2024</p>
+                    <div class="mt-8 text-cyan-400 cyber-font text-[8px] italic">BOUNTY: $4,500 PAID</div>
+                </div>
+                <!-- Cert 2 -->
+                <div class="certificate border-cyan-500/30">
+                    <div class="text-cyan-500 text-xs cyber-font mb-4">SECURITY PARTNER</div>
+                    <div class="text-2xl font-black mb-2 cyber-font tracking-tighter italic">FARFETCH</div>
+                    <div class="w-16 h-1 bg-cyan-500 mx-auto mb-6"></div>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-[2px]">Cart Logic Error<br>Fixed Successfully</p>
+                    <div class="mt-8 text-cyan-400 cyber-font text-[8px] italic">BOUNTY: €2,100 PAID</div>
+                </div>
+                <!-- Cert 3 -->
+                <div class="certificate border-white/10">
+                    <div class="text-white text-xs cyber-font mb-4">BUG HUNTER</div>
+                    <div class="text-2xl font-black mb-2 cyber-font tracking-widest">ASOS</div>
+                    <div class="w-16 h-1 bg-white/20 mx-auto mb-6"></div>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-[2px]">Discount Abuse Bug<br>System Patched</p>
+                    <div class="mt-8 text-cyan-400 cyber-font text-[8px] italic">BOUNTY: £1,450 PAID</div>
+                </div>
+                <!-- Cert 4 -->
+                <div class="certificate border-purple-500/30">
+                    <div class="text-purple-500 text-xs cyber-font mb-4">TOP RESEARCHER</div>
+                    <div class="text-2xl font-black mb-2 cyber-font italic">WILDBERRIES</div>
+                    <div class="w-16 h-1 bg-purple-500 mx-auto mb-6"></div>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-[2px]">Insecure Direct Object Ref<br>Reward Issued</p>
+                    <div class="mt-8 text-cyan-400 cyber-font text-[8px] italic">BOUNTY: 120,000₽ PAID</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Скрины выплат учеников -->
+    <section id="cases" class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-black mb-16 cyber-font italic border-l-8 border-cyan-500 pl-6">Выписки Системы</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Payment 1 -->
+                <div class="cyber-card p-6 overflow-hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="cyber-font text-[10px] text-cyan-400">BANK_TRANSFER.V4</span>
+                        <span class="text-[10px] text-gray-600">ID: #88390</span>
+                    </div>
+                    <div class="bg-black/50 border border-white/5 rounded-lg p-6 mb-4">
+                        <div class="text-xs text-gray-500 mb-1 cyber-font">Сумма зачисления</div>
+                        <div class="text-4xl font-black text-white cyber-font tracking-tighter">450.00€</div>
+                        <div class="text-[8px] text-green-500 mt-2 cyber-font tracking-widest italic">STATUS: SUCCESSFUL_DEPOSIT</div>
+                    </div>
+                    <div class="text-xs italic text-gray-500">Ученик: Максим (18 лет). Баг: Смена цены товара.</div>
+                </div>
+
+                <!-- Payment 2 -->
+                <div class="cyber-card p-6 border-purple-500/20 overflow-hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="cyber-font text-[10px] text-purple-400">CRYPTO_WALLET</span>
+                        <span class="text-[10px] text-gray-600">TX_HASH: 0x82...f3</span>
+                    </div>
+                    <div class="bg-black/50 border border-white/5 rounded-lg p-6 mb-4">
+                        <div class="text-xs text-gray-500 mb-1 cyber-font">Received (USDT)</div>
+                        <div class="text-4xl font-black text-white cyber-font tracking-tighter">1,200.00</div>
+                        <div class="text-[8px] text-purple-500 mt-2 cyber-font tracking-widest italic">BLOCKCHAIN_CONFIRMED</div>
+                    </div>
+                    <div class="text-xs italic text-gray-500">Ученик: Дарья. Доход за вторую неделю обучения.</div>
+                </div>
+
+                <!-- Payment 3 -->
+                <div class="cyber-card p-6 border-cyan-500/20 overflow-hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="cyber-font text-[10px] text-cyan-400">HACKERONE_PAYOUT</span>
+                        <span class="text-[10px] text-gray-600">VAL: SECURITY_BOUNTY</span>
+                    </div>
+                    <div class="bg-black/50 border border-white/5 rounded-lg p-6 mb-4">
+                        <div class="text-xs text-gray-500 mb-1 cyber-font">Transfer Amount</div>
+                        <div class="text-4xl font-black text-white cyber-font tracking-tighter">2,850.00$</div>
+                        <div class="text-[8px] text-cyan-500 mt-2 cyber-font tracking-widest italic">TRANSFERRED_TO_MASTER_CARD</div>
+                    </div>
+                    <div class="text-xs italic text-gray-500">Ученик: Илья. Масштабная уязвимость в криптобирже.</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (10+ Пунктов) -->
+    <section id="faq" class="py-24 px-6 bg-black">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-black mb-16 cyber-font text-center italic">Decryption Base // FAQ</h2>
+            <div class="space-y-4">
+                
+                <!-- FAQ Items -->
+                <script>
+                    const faqs = [
+                        { q: "Нужны ли вложения для старта?", a: "Нет. Все инструменты, которыми мы пользуемся -- бесплатные или имеют free-версии. Мы зарабатываем на знаниях, а не на покупке софта." },
+                        { q: "Какой минимальный возраст?", a: "В Bug Bounty нет ограничений. Среди топовых хакеров мира есть как 15-летние подростки, так и 50-летние спецы. Главное -- холодный ум." },
+                        { q: "Я никогда не писал код, у меня получится?", a: "На 100%. Мы ищем логические ошибки (например, возможность купить товар за 0 рублей). Это не требует знания Python или C++." },
+                        { q: "Сколько времени нужно уделять?", a: "Для прогресса достаточно 1-2 часов в день. Ты сам выбираешь время: хоть ночью, хоть в обеденный перерыв." },
+                        { q: "Как быстро я найду первый баг?", a: "Прилежные ученики находят первый баг спустя 7-10 дней после начала изучения материалов." },
+                        { q: "Куда приходят деньги?", a: "На банковские карты, PayPal или криптовалютой (USDT/BTC). Мы научим настраивать кошельки для приема баунти." },
+                        { q: "Это легально?", a: "Абсолютно. Мы работаем в рамках программ ответственного разглашения. Компании официально просят хакеров проверять их." },
+                        { q: "Нужен ли идеальный английский?", a: "Достаточно базового уровня или онлайн-переводчика. Мы даем готовые шаблоны отчетов на английском." },
+                        { q: "Могут ли меня обмануть и не выплатить?", a: "Если ты работаешь по моим проверенным офферам на официальных платформах (HackerOne/Bugcrowd), риск обмана равен нулю. Репутация компаний стоит дороже выплаты." },
+                        { q: "Что делать, если у меня слабый компьютер?", a: "Подойдет любой ноутбук. Основная работа идет в браузере. Мощности не важны." },
+                        { q: "В чем твоя выгода учить бесплатно?", a: "Я создаю синдикат. Крупные компании дают эксклюзивные приглашения только большим командам с высокой репутацией. Вы помогаете мне растить общий рейтинг." }
+                    ];
+
+                    document.write(faqs.map((f, i) => `
+                        <div class="faq-item border border-white/5 bg-white/5 rounded-xl p-6 cursor-pointer hover:border-cyan-500 transition" onclick="this.classList.toggle('active')">
+                            <div class="flex justify-between items-center">
+                                <span class="cyber-font text-xs flex items-center gap-4">
+                                    <span class="text-cyan-500/40">${(i+1).toString().padStart(2, '0')}</span>
+                                    ${f.q}
+                                </span>
+                                <i class="fa-solid fa-chevron-down text-[10px] text-gray-600"></i>
+                            </div>
+                            <div class="faq-body text-sm text-gray-500 leading-relaxed italic border-t border-white/5 mt-0">
+                                ${f.a}
+                            </div>
+                        </div>
+                    `).join(''));
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <footer class="py-32 px-6 text-center border-t border-white/5 relative">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="cyber-font text-cyan-400 text-xs mb-8 tracking-[6px]">> CONNECTING TO MASTER... OK</div>
+            <h2 class="text-5xl md:text-8xl font-black mb-12 italic cyber-font">СТАНЬ ЧАСТЬЮ<br>СИСТЕМЫ</h2>
+            <a href="https://t.me/+KAvzXVltO55mM2Qy" class="glitch-btn px-20 py-8 text-3xl uppercase">
+                ПОЛУЧИТЬ ДОСТУП
+            </a>
+            <div class="mt-24 opacity-20 cyber-font text-[8px] tracking-[10px]">
+                NO ESCAPE // NO LIMITS // BUG BOUNTY 2025
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
